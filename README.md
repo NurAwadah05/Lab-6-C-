@@ -35,43 +35,62 @@ PORT     STATE SERVICE VERSION
 445/tcp  open  microso6-ds Windows 7 Professional 7601 Service Pack 1 
  
 Questions: 
-1.	What can an attacker do with each port? 
+## 1.	What can an attacker do with each port?
+   
 Port 21 – FTP (vsftpd 2.3.4)
 An attacker may attempt anonymous login, access files, or exploit FTP vulnerabilities to gain unauthorized access.
+
 Port 22 – SSH (OpenSSH 5.3p1)
 An attacker may attempt password guessing or exploit weaknesses in the outdated SSH version.
+
 Port 80 – HTTP (Apache 2.2.8)
 An attacker may access the website, identify web vulnerabilities, and exploit outdated web server components.
+
 Port 139 – NetBIOS
 An attacker may gather network information, enumerate shared resources, and identify connected devices.
+
 Port 445 – Microsoft-DS (Windows 7)
 An attacker may enumerate SMB shares, access exposed files, or exploit SMB vulnerabilities to gain unauthorized access.
 
 
-2.	What vulnerabilities are likely present based on the version? 
+## 2.	What vulnerabilities are likely present based on the version?
+
+   
 vsftpd 2.3.4:CVE-2011-2523, a backdoor vulnerability that may allow remote command execution.
 OpenSSH 5.3p1: Outdated SSH version with potential security weaknesses.
 Apache 2.2.8: Multiple known vulnerabilities due to outdated software.
 Windows 7 SP1 (SMB): Potential MS17-010 (EternalBlue) vulnerability if the system is unpatched.
 
 
-3.	Which one is the highest risk and why? 
+## 3.	Which one is the highest risk and why? 
+
 Port 21 (FTP – vsftpd 2.3.4) is considered the highest risk because it has a known backdoor vulnerability (CVE-2011-2523). An attacker may exploit this vulnerability to execute commands remotely and gain unauthorized access to the system.
 
 
-4.	What attack path can be built from this? 
+## 4.	What attack path can be built from this?
+   
 Reconnaissance: Scan the target to identify open ports and services.
+
 Initial Access: Attempt to exploit the vsftpd 2.3.4 vulnerability through port 21.
+
 System Enumeration: Gather information about users, files, and network shares.
+
 Further Exploitation: Investigate SMB vulnerabilities through ports 139 and 445.
+
 System Compromise: Gain unauthorized access and potentially compromise sensitive information.
 
 
-5.	What should be the remediation? 
+## 5.	What should be the remediation?
+
+
 Port 21: Upgrade vsftpd to a secure version or disable FTP if unnecessary.
+
 Port 22: Upgrade OpenSSH and enforce strong passwords or key-based authentication.
+
 Port 80: Upgrade Apache and apply security patches.
+
 Port 139: Disable NetBIOS if unnecessary and restrict network access.
+
 Port 445: Apply MS17-010 security updates, disable SMBv1, and restrict SMB access.
 
 
@@ -114,15 +133,15 @@ Answer:
  
 Upload to your nessus (Network_Scan.nessus) and analyse the files. Focus on critical or high findings that was identifies in analysis named “Ghostcat”. 
  
-1.	What is the affected Port number 
+## 1.	What is the affected Port number 
 The affected port number is 8009.
-2.	What is the Affected protocol  
+## 2.	What is the Affected protocol  
 The affected protocol is TCP using the AJP13 service.
-3.	What is the CVSS Score of vulnerability found 
+## 3.	What is the CVSS Score of vulnerability found 
 The CVSS v3 base score is 9.8 (Critical).
-4.	Can you find any exploit related to this vulnerability? 
+## 4.	Can you find any exploit related to this vulnerability? 
 Yes. The Nessus report confirms that an exploit is available. The exploit code maturity is Proof of Concept (PoC).
-5. Find CVE for this vulnerability. 
+## 5. Find CVE for this vulnerability. 
 
              The CVE numbers are:
 •	CVE-2020-1938
